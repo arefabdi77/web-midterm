@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوای شهر من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌤️</span>
+        <div>
+          <h1>هوای شهر من</h1>
+          <p class="brand-sub">وضعیت هوا و پیش‌بینی هفت روز</p>
+        </div>
+      </div>
+      <button id="unit-btn" class="unit-btn" type="button" title="تغییر یکا">°C</button>
+    </header>
+
+    <form id="search-form" class="search">
+      <input id="city-input" class="search-input" type="text" placeholder="نام شهر را بنویسید" autocomplete="off">
+      <button id="search-btn" class="search-btn" type="submit">جستجو</button>
+    </form>
+    <p class="hint">نام شهر را فارسی یا انگلیسی بنویسید.</p>
+
+    <div id="recent" class="recent" hidden></div>
+    <p id="message" class="message" hidden></p>
+    <ul id="results" class="results" hidden></ul>
+
+    <section id="current" class="current" hidden>
+      <div class="current-top">
+        <div>
+          <h2 id="city-title" class="city-title"></h2>
+          <p id="current-desc" class="desc"></p>
+        </div>
+        <span id="stale-badge" class="badge" hidden>داده‌ی قدیمی</span>
+      </div>
+
+      <div class="current-main">
+        <div class="temp">
+          <span id="current-temp" class="temp-now"></span>
+          <span id="current-feels" class="temp-feels"></span>
+        </div>
+        <span id="current-icon" class="big-icon"></span>
+      </div>
+
+      <div class="details">
+        <div class="stat">
+          <span class="stat-icon" aria-hidden="true">💧</span>
+          <span class="stat-label">رطوبت</span>
+          <b id="humidity"></b>
+        </div>
+        <div class="stat">
+          <span class="stat-icon" aria-hidden="true">💨</span>
+          <span class="stat-label">باد</span>
+          <b id="wind"></b>
+        </div>
+      </div>
+    </section>
+
+    <p id="cache-note" class="note" hidden></p>
+
+    <section id="forecast-wrap" class="forecast-wrap" hidden>
+      <div class="section-head">
+        <h2>پیش‌بینی هفت روز</h2>
+        <span class="section-line"></span>
+      </div>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+</body>
+</html>

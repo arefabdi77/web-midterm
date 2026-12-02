@@ -1,0 +1,2 @@
+repo: https://github.com/arefabdi77/web-midterm
+pages: https://arefabdi77.github.io/web-midterm/
