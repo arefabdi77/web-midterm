@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060913">
   <title>هوای شهر من</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +15,7 @@
   <main class="app">
     <header class="head">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">🌤️</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <div>
           <h1>هوای شهر من</h1>
           <p class="brand-sub">وضعیت هوا و پیش‌بینی هفت روز</p>
@@ -23,7 +24,7 @@
       <button id="unit-btn" class="unit-btn" type="button" title="تغییر یکا">°C</button>
     </header>
 
-    <form id="search-form" class="search">
+    <form id="search-form" class="search" role="search">
       <input id="city-input" class="search-input" type="text" placeholder="نام شهر را بنویسید" autocomplete="off">
       <button id="search-btn" class="search-btn" type="submit">جستجو</button>
     </form>
@@ -31,6 +32,19 @@
 
     <div id="recent" class="recent" hidden></div>
     <p id="message" class="message" hidden></p>
+
+    <section id="hero" class="hero">
+      <div class="orb" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="kicker">زنده از Open-Meteo</p>
+      <h2>آسمان امروز، در یک نگاه</h2>
+      <p class="lead">نام شهر را بنویس تا هوای همین حالا و پیش‌بینی هفت روز را ببینی.</p>
+      <ul class="features">
+        <li>هوای فعلی</li>
+        <li>پیش‌بینی هفت روز</li>
+        <li>ذخیره‌ی موقت</li>
+      </ul>
+    </section>
+
     <ul id="results" class="results" hidden></ul>
 
     <section id="current" class="current" hidden>
@@ -57,7 +71,7 @@
           <b id="humidity"></b>
         </div>
         <div class="stat">
-          <span class="stat-icon" aria-hidden="true">💨</span>
+          <span class="stat-icon" aria-hidden="true">🌬️</span>
           <span class="stat-label">باد</span>
           <b id="wind"></b>
         </div>
