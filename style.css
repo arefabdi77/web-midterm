@@ -582,6 +582,13 @@ input:focus-visible {
   animation-delay: 0.18s;
 }
 
+/* stack the stat tiles on phones */
+@media (max-width: 599px) {
+  .details {
+    flex-direction: column;
+  }
+}
+
 /* wide screens: all cards in one row */
 @media (min-width: 600px) {
   .forecast {
@@ -713,14 +720,6 @@ input:focus-visible {
 
   .search-btn {
     min-width: 92px;
-  }
-
-  .details {
-    flex-direction: column;
-  }
-
-  .stat {
-    padding: 9px 12px;
   }
 }
 

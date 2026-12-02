@@ -184,7 +184,7 @@ function renderCurrent() {
   el("current-temp").textContent = ltr(tempText(now.temperature_2m));
   el("current-feels").textContent = "دمای محسوس " + ltr(tempText(now.apparent_temperature));
   el("humidity").textContent = fa(now.relative_humidity_2m) + "٪";
-  el("wind").textContent = fa(now.wind_speed_10m, 1) + " km/h";
+  el("wind").textContent = fa(now.wind_speed_10m, 1) + " کیلومتر بر ساعت";
 
   const card = el("current");
   card.classList.toggle("day", now.is_day === 1);
