@@ -287,7 +287,6 @@ async function loadWeather(city) {
 // load one city, from cache or api
 async function openCity(city) {
   hideMessage();
-  el("hero").hidden = true;
   el("results").hidden = true;
   el("city-input").value = city.name;
   setLoading(true);
@@ -337,13 +336,11 @@ el("search-form").addEventListener("submit", async (event) => {
 
   setLoading(true);
   hideWeather();
-  el("hero").hidden = true;
 
   try {
     const cities = await searchCity(name);
 
     if (cities.length === 0) {
-      el("hero").hidden = false;
       showMessage("شهری با این نام پیدا نشد.");
     } else if (cities.length === 1) {
       await openCity(cities[0]);
@@ -351,7 +348,6 @@ el("search-form").addEventListener("submit", async (event) => {
       renderResults(cities);
     }
   } catch {
-    el("hero").hidden = false;
     showMessage("جستجوی شهر ممکن نشد. اتصال اینترنت را بررسی کنید.");
   } finally {
     setLoading(false);
