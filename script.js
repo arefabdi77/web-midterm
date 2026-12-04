@@ -8,6 +8,53 @@ const RECENT_KEY = "weather-recent";
 const UNIT_KEY = "weather-unit";
 const CACHE_TIME = 30 * 60 * 1000;
 
+// place type from geocoding feature_code -> [persian label, priority]
+// lower priority number means a more important place (city before village)
+const PLACE_TYPES = {
+  PPLC: ["پایتخت", 0],
+  PPLA: ["مرکز استان", 1],
+  PPLA2: ["مرکز شهرستان", 2],
+  PPLA3: ["مرکز بخش", 3],
+  PPLA4: ["مرکز دهستان", 4],
+  PPL: ["شهر", 5],
+  PPLX: ["محله", 6],
+  PPLL: ["آبادی", 6],
+  ADM1: ["استان", 7],
+  ADM2: ["شهرستان", 8],
+  ADM3: ["بخش", 9],
+  MT: ["کوه", 10],
+  MTS: ["کوه", 10],
+  AIRP: ["فرودگاه", 10],
+};
+
+// find persian label and priority for a place type
+function placeType(code) {
+  return PLACE_TYPES[code] || ["", 10];
+}
+
+// important places first
+function byPlaceType(a, b) {
+  return placeType(a.feature_code)[1] - placeType(b.feature_code)[1];
+}
+
+// drop near-duplicates of the same place, keeping the most important one
+// ponytail: 0.25 degree box, widen if villages with one name in one province get merged
+function uniquePlaces(cities) {
+  const kept = [];
+  cities.forEach((city) => {
+    const near = kept.some(
+      (other) =>
+        other.name === city.name &&
+        other.admin1 === city.admin1 &&
+        other.country === city.country &&
+        Math.abs(other.latitude - city.latitude) < 0.25 &&
+        Math.abs(other.longitude - city.longitude) < 0.25
+    );
+    if (!near) kept.push(city);
+  });
+  return kept;
+}
+
 // weather code -> [persian text, icon]
 const CODES = {
   0: ["صاف", "☀️"],
@@ -143,7 +190,10 @@ function renderResults(cities) {
     btn.type = "button";
     btn.className = "result-btn";
 
+    const type = placeType(city.feature_code)[0];
+
     let label = city.name;
+    if (type) label += " (" + type + ")";
     if (city.admin1) label += " — " + city.admin1;
     if (city.country) label += "، " + city.country;
     btn.textContent = label;
@@ -263,11 +313,11 @@ function showCity(city, data, age, stale) {
 
 // get city list from the first api
 async function searchCity(name) {
-  const url = GEO_URL + "?name=" + encodeURIComponent(name) + "&count=5&language=fa";
+  const url = GEO_URL + "?name=" + encodeURIComponent(name) + "&count=10&language=fa";
   const res = await fetch(url);
   if (!res.ok) throw new Error("bad response");
   const json = await res.json();
-  return json.results || [];
+  return uniquePlaces((json.results || []).sort(byPlaceType));
 }
 
 // get weather from the second api
