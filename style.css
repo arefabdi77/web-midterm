@@ -66,7 +66,7 @@ input:focus-visible {
 .app {
   position: relative;
   z-index: 1;
-  max-width: 1600px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 26px 16px 64px;
 }
@@ -337,10 +337,10 @@ input:focus-visible {
 .current-main {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
+  gap: clamp(26px, 6vw, 64px);
   max-width: 1000px;
-  margin: 26px auto;
+  margin: 24px auto;
 }
 
 .temp {
@@ -620,21 +620,21 @@ input:focus-visible {
 /* bigger type on desktop */
 @media (min-width: 900px) {
   .current {
-    padding: 34px;
+    padding: 30px;
   }
 
   .current-main {
-    margin: 34px auto;
+    margin: 28px auto;
   }
 
   .temp-now {
-    font-size: 5.2rem;
+    font-size: 4.4rem;
   }
 
   .big-icon {
-    width: 150px;
-    height: 150px;
-    font-size: 5rem;
+    width: 128px;
+    height: 128px;
+    font-size: 4.2rem;
   }
 
   .city-title {
@@ -658,23 +658,23 @@ input:focus-visible {
   }
 
   .current {
-    padding: 40px;
-    border-radius: 34px;
+    padding: 34px;
+    border-radius: 32px;
   }
 
   .temp-now {
-    font-size: 6.2rem;
+    font-size: 4.8rem;
   }
 
   .big-icon {
-    width: 176px;
-    height: 176px;
-    font-size: 5.6rem;
+    width: 144px;
+    height: 144px;
+    font-size: 4.6rem;
   }
 
   .day-card {
-    gap: 10px;
-    padding: 22px 10px;
+    gap: 9px;
+    padding: 18px 8px;
   }
 
   .day-name {
